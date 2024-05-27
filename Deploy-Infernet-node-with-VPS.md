@@ -190,6 +190,7 @@ Example for base network
 ```
 rpc_url: "https://base-rpc.publicnode.com/"
 ```
+Note: While public RPC works, it crushes occasionally. I will register with Alchemy Paid account
 
 ### 2. Update Coordinator Address 
 Base: [0x8D871Ef2826ac9001fB2e33fDD6379b6aaBF449c](https://basescan.org/address/0x8d871ef2826ac9001fb2e33fdd6379b6aabf449c)
@@ -322,5 +323,186 @@ docker logs -f deploy-node-1
 
 Check in logs that your rpc and wallet information was updated 
 
-## Enable Web3 on-chain Subscriptions 
+## 7.Enable Web3 on-chain Subscriptions 
 
+### 1.Install Foundry
+
+Navigate to home directory 
+```
+cd ~
+```
+
+```
+# Create a new folder:
+mkdir foundry
+
+# Navigate into it:
+cd foundry
+
+# Execute the script from Foundry's official source
+curl -L https://foundry.paradigm.xyz | bash
+
+# Update your shell configuration by sourcing the .bashrc file
+source ~/.bashrc
+
+# Run foundryup to ensure Foundry is fully installed:
+foundryup
+```
+
+### 2. Install contract dependencies
+
+Enable anvil logs to track contract deployment 
+You can open new terminal window and run 
+```
+docker logs -f anvil-node
+```
+
+In previous terminal window 
+Navigate to the contracts directory:
+```
+cd ~/infernet-container-starter/projects/hello-world/contracts
+```
+Check if `forge-std` and `infernet-sdk` directories exists
+```
+ls ./lib
+```
+If exist, remove both directories
+
+```
+rm -rf lib/forge-std/
+```
+```
+rm -rf lib/infernet-sdk/
+```
+Reinstall forge-std library
+```
+forge install --no-commit foundry-rs/forge-std
+```
+Reinstall infernet-sdk
+```
+forge install --no-commit ritual-net/infernet-sdk
+```
+
+### 3. Deploy contract 
+
+```
+cd ~/infernet-container-starter/
+```
+
+```
+project=hello-world make deploy-contracts
+```
+You should see contract created 
+<img width="1118" alt="Screenshot 2024-05-27 at 2 58 00 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/450deac5-7253-429c-b277-a28791866a0a">
+
+Check your contract on [Base Scan ](https://basescan.org/)
+
+### 4. Update allowed_addresses
+
+```
+nano ~/infernet-container-starter/deploy/config.json
+```
+Add your deploy contract address 
+```
+"containers": [
+    {
+      "id": "hello-world",
+      "image": "ritualnetwork/hello-world-infernet:latest",
+      "external": true,
+      "port": "3000",
+      "allowed_delegate_addresses": [],
+      "allowed_addresses": ["<ADD_CONTRACT_ADDRESS_HERE"],
+      "allowed_ips": [],
+      "command": "--bind=0.0.0.0:3000 --workers=2",
+      "env": {}
+    },
+```
+
+Restart docker containers (Please refer to the restart section above)
+
+Check logs for deploy-node-1
+```
+docker logs -f deploy-node-1
+```
+<img width="1142" alt="Screenshot 2024-05-27 at 3 18 40 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/cbd891e8-66eb-4b77-80be-d210b81c3967">
+
+### 5. Enable contract call
+Update `CallContract.s.sol` with your deployed contact
+
+```
+nano ~/infernet-container-starter/projects/hello-world/contracts/script/CallContract.s.sol
+```
+
+Update contract address
+```
+pragma solidity ^0.8.0;
+
+import {Script, console2} from "forge-std/Script.sol";
+import {SaysGM} from "../src/SaysGM.sol";
+
+contract CallContract is Script {
+    function run() public {
+        // Setup wallet
+        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        vm.startBroadcast(deployerPrivateKey);
+
+        SaysGM saysGm = SaysGM(<Add your contract address here without quotes>);
+
+        saysGm.sayGM();
+
+        vm.stopBroadcast();
+    }
+}
+```
+Restart all nodes
+```
+docker restart anvil-node
+docker restart hello-world
+docker restart deploy-node-1
+docker restart deploy-fluentbit-1
+docker restart deploy-redis-1
+```
+
+Navigate to project home directory
+```
+cd ~/infernet-container-starter
+```
+
+Create a contract call
+```
+project=hello-world make call-contract
+```
+<img width="1142" alt="Screenshot 2024-05-27 at 3 18 40 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/484e7609-04f5-4c54-9829-efa7837e3441">
+
+Check on [BaseScan](https://basescan.org/)
+<img width="1116" alt="Screenshot 2024-05-27 at 3 33 41 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/2de28d16-eefb-4663-acd7-23feb79c491f">
+
+## 8. Register node on-chain
+Wait for ~1hour for Contract to be updated. You need to see this 
+<TBD>
+
+## Common errors
+RPC connection error 
+<img width="1148" alt="Screenshot 2024-05-27 at 4 05 57 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/0a59db21-d667-4076-80da-7b0517c9e3e4">
+
+First, update config.json in `hello-world` project with same parameters as in `deploy` folder. Please see instructions above
+```
+cd ~/infernet-container-starter/projects/hello-world/container
+
+```
+```
+nano config.json
+```
+
+```
+cd ~/infernet-container-starter/deploy && docker-compose down -v
+cd ~/infernet-container-starter
+make deploy-container project=hello-world
+```
+RPC connection error2
+<img width="1418" alt="Screenshot 2024-05-27 at 4 35 19 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/9832b8b3-1787-4f20-8d09-995ead2113b7">
+
+Solution: register RPC with Alchemy [Here](https://dashboard.alchemy.com/apps)
+
+##Resources
+Big shout out to this Medium Article: https://medium.com/@ilaNihas/ritual-setting-up-your-validator-node-97ec2d86963d 
