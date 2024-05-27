@@ -1,5 +1,4 @@
 
-# Prerequisites
 Official documentation:[Ritual AI QuickStart](https://docs.ritual.net/infernet/node/quickstart)
 ### Select a VPS server that meets the specified requirements. 
 Machines with enhanced memory are preferred. 
