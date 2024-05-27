@@ -481,8 +481,19 @@ Check on [BaseScan](https://basescan.org/)
 
 
 ## 8. Register node on-chain
-Wait for ~1hour for Contract to be updated. You need to see this 
-More updates will follow......
+
+Navigate to Basescan Coordinator address[here](https://basescan.org/address/0x8d871ef2826ac9001fb2e33fdd6379b6aabf449c#writeContract)
+
+Register your node with same wallet address you used in config.json
+![Screenshot 2024-05-27 at 6 16 49 PM](https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/cd430944-746a-450d-8b05-2c54b51e9b0d)
+
+Wait for ~1hour for Contract to be updated. 
+
+Activate your node
+![Screenshot 2024-05-27 at 6 19 43 PM](https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/6cc74ed4-ec25-4a42-a077-863ef1c09eaa)
+
+
+
 
 ## Common errors
 RPC connection error 
