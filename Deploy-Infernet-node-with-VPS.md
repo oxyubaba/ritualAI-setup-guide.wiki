@@ -477,6 +477,9 @@ project=hello-world make call-contract
 Check on [BaseScan](https://basescan.org/)
 <img width="1116" alt="Screenshot 2024-05-27 at 3 33 41 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/2de28d16-eefb-4663-acd7-23feb79c491f">
 
+![Screenshot 2024-05-27 at 3 34 28 PM](https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/f1b30491-eee4-42c6-b6a5-0c2e8d84bffd)
+
+
 ## 8. Register node on-chain
 Wait for ~1hour for Contract to be updated. You need to see this 
 <TBD>
