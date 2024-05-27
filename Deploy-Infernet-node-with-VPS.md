@@ -507,5 +507,6 @@ RPC connection error2
 
 Solution: register RPC with Alchemy [Here](https://dashboard.alchemy.com/apps)
 
-##Resources
+## Resources
 Big shout out to this Medium Article: https://medium.com/@ilaNihas/ritual-setting-up-your-validator-node-97ec2d86963d 
+And [this](https://discord.gg/zN4dH35JJZ) Discord channel
