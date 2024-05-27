@@ -482,7 +482,7 @@ Check on [BaseScan](https://basescan.org/)
 
 ## 8. Register node on-chain
 Wait for ~1hour for Contract to be updated. You need to see this 
-<TBD>
+More updates will follow......
 
 ## Common errors
 RPC connection error 
