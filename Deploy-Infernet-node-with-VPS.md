@@ -348,13 +348,6 @@ foundryup
 
 ### 2. Install contract dependencies
 
-Enable anvil logs to track contract deployment 
-You can open new terminal window and run 
-```
-docker logs -f anvil-node
-```
-
-In previous terminal window 
 Navigate to the contracts directory:
 ```
 cd ~/infernet-container-starter/projects/hello-world/contracts
