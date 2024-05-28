@@ -1,6 +1,6 @@
 Official documentation: [Ritual AI QuickStart](https://docs.ritual.net/infernet/node/quickstart)
 ## 1.Select a VPS server
-Choose a VPS server that meets the specified requirements 
+Choose a VPS server that meets the specified requirements. 
 Machines with enhanced memory are preferred. 
 
 
@@ -9,12 +9,9 @@ Machines with enhanced memory are preferred.
 
 Choose Ubuntu 22.04
 
-picture here
 
 SSH to your server
 ```ssh root@<server_ip>```
-
-picture here
 
 ## 2.Install dependencies 
 ### 1. Update packages
@@ -190,7 +187,7 @@ Example for base network
 ```
 rpc_url: "https://base-rpc.publicnode.com/"
 ```
-Note: While public RPC works, it crushes occasionally. I will register with Alchemy Paid account
+Note: While public RPC works, it crushes occasionally. You can register with Alchemy Paid Subscription to increase RPC throughput 
 
 ### 2. Update Coordinator Address 
 Base: [0x8D871Ef2826ac9001fB2e33fDD6379b6aaBF449c](https://basescan.org/address/0x8d871ef2826ac9001fb2e33fdd6379b6aabf449c)
@@ -234,7 +231,7 @@ Sample config.json
     "enabled": true,
     "trail_head_blocks": 0,
     "rpc_url": "<UPDATE_WITH_RPC_URL>",
-    "coordinator_address": "<UPDATE_HERE_WITH_COORDINATOR_ADDRESS",
+    "coordinator_address": "<UPDATE_HERE_WITH_COORDINATOR_ADDRESS>",
     "wallet": {
       "max_gas_limit": 4000000,
       "private_key": "<UPDATE_WITH_YOUR_PRIVATE_KEY>"
@@ -492,6 +489,7 @@ Wait for ~1hour for Contract to be updated.
 Activate your node
 ![Screenshot 2024-05-27 at 6 19 43 PM](https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/6cc74ed4-ec25-4a42-a077-863ef1c09eaa)
 
+![Screenshot 2024-05-27 at 10 49 38 PM](https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/8126d57d-204b-4e2f-b511-550d4d53772c)
 
 
 
@@ -517,6 +515,8 @@ RPC connection error2
 <img width="1418" alt="Screenshot 2024-05-27 at 4 35 19 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/9832b8b3-1787-4f20-8d09-995ead2113b7">
 
 Solution: register RPC with Alchemy [Here](https://dashboard.alchemy.com/apps)
+
+### I recommend stopped containers before you fully activate your node on-chain, otherwise your wallet will be drained with many failed transactions fees. But still need to do more research on that 
 
 ## Resources
 Big shout out to this Medium Article: https://medium.com/@ilaNihas/ritual-setting-up-your-validator-node-97ec2d86963d 
