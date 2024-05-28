@@ -516,7 +516,13 @@ RPC connection error2
 
 Solution: register RPC with Alchemy [Here](https://dashboard.alchemy.com/apps)
 
-### I recommend stopped containers before you fully activate your node on-chain, otherwise your wallet will be drained with many failed transactions fees. But still need to do more research on that 
+### Failed tx transactions
+<img width="1277" alt="Screenshot 2024-05-27 at 11 13 28 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/368ba27b-fb37-455a-8f21-33dcbafcf0d8">
+
+Check your config.json and make sure you have your contract address listed in allowed_addresses
+ 
+<img width="593" alt="Screenshot 2024-05-27 at 11 18 55 PM" src="https://github.com/oxyubaba/ritualAI-setup-guide/assets/49082764/38d6b541-0e76-4b53-b004-b7672066d462">
+
 
 ## Resources
 Big shout out to this Medium Article: https://medium.com/@ilaNihas/ritual-setting-up-your-validator-node-97ec2d86963d 
